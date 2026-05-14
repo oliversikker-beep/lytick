@@ -1,0 +1,533 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Lytick — Join the Waitlist</title>
+  <link rel="stylesheet" href="lytick-design-system/project/colors_and_type.css">
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      padding: 0;
+      background: var(--bg);
+      color: var(--text);
+      font-family: var(--font-sans);
+    }
+
+    /* ============================================================
+       NAVBAR
+       ============================================================ */
+    .navbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: var(--space-4) var(--space-4);
+      border-bottom: 1px solid var(--border);
+      background: var(--bg);
+      position: sticky;
+      top: 0;
+      z-index: 100;
+    }
+
+    .navbar-logo {
+      height: 32px;
+      width: auto;
+      object-fit: contain;
+    }
+
+    .navbar-cta {
+      display: inline-block;
+      padding: var(--space-3) var(--space-5);
+      background: var(--brand-primary);
+      color: var(--text-on-accent);
+      font-weight: var(--fw-semibold);
+      font-size: var(--fs-body-sm);
+      border: 2px solid transparent;
+      border-radius: var(--r-pill);
+      cursor: pointer;
+      transition: background 150ms ease-out, transform 150ms ease-out;
+      text-decoration: none;
+      position: relative;
+      background-clip: padding-box;
+      backdrop-filter: blur(10px);
+      box-shadow: 0 0 15px rgba(0, 212, 255, 0.2), inset 0 1px 2px rgba(255, 255, 255, 0.2);
+      animation: pulse-glow 4s ease-in-out infinite;
+    }
+
+    .navbar-cta::before {
+      content: '';
+      position: absolute;
+      top: -2px;
+      left: -2px;
+      right: -2px;
+      bottom: -2px;
+      border-radius: var(--r-pill);
+      background: linear-gradient(135deg, var(--brand-primary), #00AACC, var(--brand-primary));
+      background-size: 300% 300%;
+      z-index: -1;
+      opacity: 0;
+      transition: opacity 300ms ease-out;
+      animation: none;
+    }
+
+    .navbar-cta:hover::before {
+      opacity: 1;
+      animation: gradientShift 3s ease infinite;
+    }
+
+    @keyframes gradientShift {
+      0% {
+        background-position: 0% 50%;
+      }
+      50% {
+        background-position: 100% 50%;
+      }
+      100% {
+        background-position: 0% 50%;
+      }
+    }
+
+    @keyframes pulse-glow {
+      0%, 100% {
+        box-shadow: 0 0 15px rgba(0, 212, 255, 0.2), inset 0 1px 2px rgba(255, 255, 255, 0.2);
+      }
+      50% {
+        box-shadow: 0 0 25px rgba(0, 212, 255, 0.35), inset 0 1px 2px rgba(255, 255, 255, 0.3);
+      }
+    }
+
+    .navbar-cta:hover {
+      background: var(--brand-primary-dark);
+      transform: scale(0.98);
+      border-color: transparent;
+      box-shadow: 0 0 25px rgba(0, 212, 255, 0.4), inset 0 1px 2px rgba(255, 255, 255, 0.3);
+    }
+
+    .navbar-cta:active {
+      opacity: 0.85;
+    }
+
+    /* ============================================================
+       HERO SECTION
+       ============================================================ */
+    .hero {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: var(--space-9) var(--space-4);
+      text-align: center;
+      gap: var(--space-6);
+      max-width: 800px;
+      margin: 0 auto;
+    }
+
+    .hero h1 {
+      font-size: var(--fs-display);
+      font-weight: var(--fw-bold);
+      letter-spacing: var(--tracking-tight);
+      line-height: var(--lh-tight);
+      color: var(--text);
+      margin: 0;
+    }
+
+    .hero .subtitle {
+      font-size: var(--fs-h2);
+      font-weight: var(--fw-regular);
+      color: var(--text-secondary);
+      line-height: var(--lh-normal);
+      margin: 0;
+    }
+
+    /* ============================================================
+       VIDEO SECTION
+       ============================================================ */
+    .video-section {
+      padding: var(--space-6) var(--space-4);
+      max-width: 900px;
+      margin: 0 auto;
+    }
+
+    .video-container {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 16 / 9;
+      background: var(--bg-elevated);
+      border-radius: var(--r-xl);
+      border: 1px solid var(--border);
+      overflow: hidden;
+      box-shadow: var(--shadow);
+    }
+
+    .video-container video {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      display: block;
+    }
+
+    /* ============================================================
+       FORM SECTION
+       ============================================================ */
+    .form-section {
+      padding: var(--space-8) var(--space-4);
+      max-width: 500px;
+      margin: 0 auto;
+    }
+
+    .form-section h2 {
+      font-size: var(--fs-h2);
+      font-weight: var(--fw-bold);
+      text-align: center;
+      margin-bottom: var(--space-3);
+      color: var(--text);
+    }
+
+    .form-section .subtitle {
+      font-size: var(--fs-body-sm);
+      color: var(--text-secondary);
+      text-align: center;
+      margin-bottom: var(--space-5);
+      line-height: var(--lh-normal);
+    }
+
+    .form-card {
+      background: var(--bg-elevated);
+      border: 1px solid var(--border);
+      border-radius: var(--r-xl);
+      padding: var(--space-6);
+      box-shadow: var(--shadow);
+    }
+
+    .form-group {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-3);
+      margin-bottom: var(--space-5);
+    }
+
+    .form-group:last-of-type {
+      margin-bottom: var(--space-6);
+    }
+
+    .form-label {
+      font-size: var(--fs-body-sm);
+      font-weight: var(--fw-medium);
+      color: var(--text-secondary);
+    }
+
+    .form-input {
+      padding: var(--space-3) var(--space-4);
+      background: var(--bg-input);
+      border: 1px solid var(--border);
+      border-radius: var(--r-md);
+      font-family: var(--font-sans);
+      font-size: var(--fs-body);
+      color: var(--text);
+      transition: border-color 150ms ease-out, box-shadow 150ms ease-out;
+    }
+
+    .form-input:focus {
+      outline: none;
+      border-color: var(--brand-primary);
+      box-shadow: 0 0 0 2px rgba(0, 212, 255, 0.15);
+    }
+
+    .form-input::placeholder {
+      color: var(--text-muted);
+    }
+
+    .form-submit {
+      width: 100%;
+      padding: var(--space-3) var(--space-4);
+      background: var(--brand-primary);
+      color: var(--text-on-accent);
+      border: 2px solid transparent;
+      border-radius: var(--r-pill);
+      font-weight: var(--fw-semibold);
+      font-size: var(--fs-body);
+      cursor: pointer;
+      transition: background 150ms ease-out, transform 150ms ease-out;
+      min-height: 44px;
+      position: relative;
+      background-clip: padding-box;
+      backdrop-filter: blur(10px);
+      box-shadow: 0 0 15px rgba(0, 212, 255, 0.2), inset 0 1px 2px rgba(255, 255, 255, 0.2);
+      animation: pulse-glow 4s ease-in-out infinite;
+    }
+
+    .form-submit::before {
+      content: '';
+      position: absolute;
+      top: -2px;
+      left: -2px;
+      right: -2px;
+      bottom: -2px;
+      border-radius: var(--r-pill);
+      background: linear-gradient(135deg, var(--brand-primary), #00AACC, var(--brand-primary));
+      background-size: 300% 300%;
+      z-index: -1;
+      opacity: 0;
+      transition: opacity 300ms ease-out;
+      animation: none;
+    }
+
+    .form-submit:hover::before {
+      opacity: 1;
+      animation: gradientShift 3s ease infinite;
+    }
+
+    .form-submit:hover {
+      background: var(--brand-primary-dark);
+      transform: scale(0.98);
+      border-color: transparent;
+      box-shadow: 0 0 25px rgba(0, 212, 255, 0.4), inset 0 1px 2px rgba(255, 255, 255, 0.3);
+    }
+
+    .form-submit:active {
+      opacity: 0.85;
+    }
+
+    .form-submit:disabled {
+      opacity: 0.5;
+      cursor: not-allowed;
+      animation: none;
+      box-shadow: none;
+    }
+
+    .form-submit:disabled::before {
+      display: none;
+    }
+
+    /* ============================================================
+       SUCCESS MESSAGE
+       ============================================================ */
+    .success-message {
+      display: none;
+      padding: var(--space-4);
+      background: rgba(34, 197, 94, 0.1);
+      border: 1px solid var(--signal-gain);
+      border-radius: var(--r-md);
+      color: var(--signal-gain);
+      text-align: center;
+      font-size: var(--fs-body-sm);
+      margin-top: var(--space-4);
+    }
+
+    .success-message.visible {
+      display: block;
+      animation: slideIn 300ms ease-out;
+    }
+
+    @keyframes slideIn {
+      from {
+        opacity: 0;
+        transform: translateY(-10px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    /* ============================================================
+       FOOTER / DISCLAIMER
+       ============================================================ */
+    .footer {
+      padding: var(--space-6) var(--space-4);
+      text-align: center;
+      border-top: 1px solid var(--border);
+    }
+
+    .footer p {
+      font-size: var(--fs-meta);
+      color: var(--text-muted);
+      line-height: var(--lh-normal);
+      margin: 0;
+    }
+
+    /* ============================================================
+       RESPONSIVE
+       ============================================================ */
+    @media (max-width: 768px) {
+      .navbar {
+        padding: var(--space-3) var(--space-4);
+      }
+
+      .navbar-logo {
+        height: 28px;
+      }
+
+      .hero {
+        padding: var(--space-6) var(--space-4);
+      }
+
+      .hero h1 {
+        font-size: 32px;
+      }
+
+      .hero .subtitle {
+        font-size: var(--fs-h3);
+      }
+
+      .form-section {
+        padding: var(--space-6) var(--space-4);
+      }
+
+      .form-card {
+        padding: var(--space-5);
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .navbar-cta,
+      .form-submit,
+      .form-input {
+        transition: none;
+      }
+
+      .navbar-cta,
+      .form-submit {
+        animation: none;
+      }
+
+      .success-message.visible {
+        animation: none;
+      }
+    }
+  </style>
+</head>
+<body>
+  <!-- NAVBAR -->
+  <nav class="navbar">
+    <img src="lytick-design-system/project/assets/lytick_wordmark_dark_cropped.png" alt="Lytick" class="navbar-logo">
+    <button class="navbar-cta" onclick="document.getElementById('form-section').scrollIntoView({ behavior: 'smooth' })">
+      Join waitlist
+    </button>
+  </nav>
+
+  <!-- HERO -->
+  <section class="hero">
+    <h1>Track stocks, read news, and get AI insights</h1>
+    <p class="subtitle">Take control of your investments with Lytick — the ultimate portfolio management and stock analysis app, powered by artificial intelligence.</p>
+  </section>
+
+  <!-- VIDEO -->
+  <section class="video-section">
+    <div class="video-container">
+      <video controls playsinline>
+        <source src="lytick-demo.mp4" type="video/mp4">
+        Your browser does not support the video tag. Please update your browser to view the demo.
+      </video>
+    </div>
+  </section>
+
+  <!-- FORM -->
+  <section class="form-section" id="form-section">
+    <h2>Join the waitlist</h2>
+    <p class="subtitle">Be first to access Lytick when we launch. Early access members get exclusive perks.</p>
+
+    <div class="form-card">
+      <form id="waitlist-form" onsubmit="handleSubmit(event)">
+        <div class="form-group">
+          <label for="name" class="form-label">Full name</label>
+          <input
+            type="text"
+            id="name"
+            name="name"
+            class="form-input"
+            placeholder="Your name"
+            required
+            aria-required="true"
+          >
+        </div>
+
+        <div class="form-group">
+          <label for="email" class="form-label">Email address</label>
+          <input
+            type="email"
+            id="email"
+            name="email"
+            class="form-input"
+            placeholder="your@email.com"
+            required
+            aria-required="true"
+          >
+        </div>
+
+        <button type="submit" class="form-submit">Get early access</button>
+
+        <div class="success-message" id="success-message">
+          ✓ Thanks! Check your email for confirmation.
+        </div>
+      </form>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer class="footer">
+    <p>Lytick is an information service and does not constitute investment advice. All investing involves risk.</p>
+  </footer>
+
+  <script>
+    async function handleSubmit(event) {
+      event.preventDefault();
+
+      const form = event.target;
+      const name = document.getElementById('name').value.trim();
+      const email = document.getElementById('email').value.trim();
+      const submitBtn = form.querySelector('.form-submit');
+
+      // Validate email format
+      const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+      if (!emailRegex.test(email)) {
+        alert('Please enter a valid email address');
+        return;
+      }
+
+      // Disable button during submission
+      submitBtn.disabled = true;
+      submitBtn.textContent = 'Joining...';
+
+      try {
+        const response = await fetch('/api/waitlist', {
+          method: 'POST',
+          headers: {
+            'Content-Type': 'application/json',
+          },
+          body: JSON.stringify({ name, email })
+        });
+
+        const data = await response.json();
+
+        if (response.ok) {
+          // Show success message
+          const successMessage = document.getElementById('success-message');
+          successMessage.classList.add('visible');
+
+          // Reset form
+          form.reset();
+
+          // Hide success message after 5 seconds
+          setTimeout(() => {
+            successMessage.classList.remove('visible');
+          }, 5000);
+        } else {
+          alert(data.error || 'Something went wrong. Please try again.');
+        }
+      } catch (error) {
+        console.error('Error:', error);
+        alert('Failed to join waitlist. Please try again later.');
+      } finally {
+        // Re-enable button
+        submitBtn.disabled = false;
+        submitBtn.textContent = 'Get early access';
+      }
+    }
+  </script>
+</body>
+</html>

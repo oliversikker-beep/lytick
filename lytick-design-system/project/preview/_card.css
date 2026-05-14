@@ -1,0 +1,55 @@
+/* Shared preview-card styles for the Design System tab.
+   Each card is sized ~700×variable; we render full-bleed (no titles).
+*/
+@import url("../colors_and_type.css");
+
+* { box-sizing: border-box; }
+html, body {
+  margin: 0;
+  padding: 0;
+  background: var(--bg);
+  color: var(--text);
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+}
+.card-frame {
+  width: 700px;
+  padding: 20px 24px;
+  background: var(--bg);
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+.card-frame.light {
+  background: var(--bg);
+}
+.row { display: flex; align-items: center; gap: 12px; }
+.col { display: flex; flex-direction: column; gap: 6px; }
+
+.swatch {
+  width: 96px;
+  height: 56px;
+  border-radius: 10px;
+  border: 1px solid rgba(255,255,255,0.06);
+  display: flex;
+  align-items: flex-end;
+  padding: 6px 8px;
+  font-size: 10px;
+  font-weight: 600;
+  color: var(--text);
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+.swatch.small { width: 64px; height: 40px; }
+.swatch.tall  { height: 80px; }
+
+.tok-name { font-size: 11px; font-weight: 600; color: var(--text); letter-spacing: 0.06em; text-transform: uppercase; }
+.tok-val  { font-size: 11px; color: var(--text-muted); font-variant-numeric: tabular-nums; font-family: var(--font-num); }
+
+.label-mini {
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+}
