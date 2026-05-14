@@ -67,6 +67,11 @@ app.post('/api/waitlist', async (req, res) => {
 });
 
 app.get('/api/waitlist', async (req, res) => {
+  const adminKey = req.headers['x-admin-key'];
+  if (adminKey !== process.env.ADMIN_KEY) {
+    return res.status(401).json({ error: 'Unauthorized' });
+  }
+
   try {
     const conn = await pool.getConnection();
     const [rows] = await conn.query('SELECT id, name, email, created_at FROM waitlist ORDER BY created_at DESC');

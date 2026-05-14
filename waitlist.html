@@ -462,7 +462,7 @@
         <button type="submit" class="form-submit">Get early access</button>
 
         <div class="success-message" id="success-message">
-          ✓ Thanks! Check your email for confirmation.
+          ✓ Thanks! You've been added to the waitlist.
         </div>
       </form>
     </div>
@@ -494,7 +494,7 @@
       submitBtn.textContent = 'Joining...';
 
       try {
-        const response = await fetch('/api/waitlist', {
+        const response = await fetch('http://localhost:3000/api/waitlist', {
           method: 'POST',
           headers: {
             'Content-Type': 'application/json',
